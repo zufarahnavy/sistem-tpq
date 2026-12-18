@@ -1,0 +1,17 @@
+{
+  "name": "Sistem Monitoring Santri — TPA Nurul Jannah",
+  "short_name": "Nurul Jannah",
+  "description": "Pantau ngaji, hafalan, adab, absensi, dan SPP santri dalam satu aplikasi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F2E1C",
+  "theme_color": "#0F2E1C",
+  "lang": "id",
+  "icons": [
+    { "src": "./aset/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./aset/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./aset/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

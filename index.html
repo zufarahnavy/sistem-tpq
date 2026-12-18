@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id" data-animasi="normal">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2E1C" />
+  <meta name="description" content="Sistem Monitoring Santri — pantau ngaji, hafalan, adab, absensi, dan SPP santri." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Sistem Monitoring Santri — TPA Nurul Jannah</title>
+  <meta name="claude:search" content="Aplikasi web pemantauan santri TPA: dashboard ringkasan hafalan, kehadiran, adab, dan SPP dengan kartu KPI dan grafik bulanan. Pengguna masuk sesuai peran (admin, ustaz, orang tua, santri) lewat halaman login dua panel bernuansa hijau-emas. Mirip dashboard sekolah atau sistem informasi pesantren." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./aset/favicon-64.png" />
+  <link rel="apple-touch-icon" href="./aset/apple-touch-icon.png" />
+  <link rel="preload" as="image" href="./aset/logo-emblem-256.webp" type="image/webp" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <script src="./config.js"></script>
+  <style>
+    /* Layar pembuka — ditulis statis agar tampil sebelum JavaScript selesai dimuat. */
+    html, body { margin: 0; background: #F5F7F3; }
+    .layar-awal { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center;
+      background: radial-gradient(120% 80% at 50% 0%, #17402A 0%, #0F2E1C 55%, #0B2416 100%);
+      transition: opacity 400ms cubic-bezier(.22,1,.36,1), visibility 400ms; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .layar-awal.hilang { opacity: 0; visibility: hidden; }
+    .la-isi { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .la-cincin { position: relative; width: 132px; height: 132px; }
+    .la-cincin svg { position: absolute; inset: 0; width: 132px; height: 132px; animation: la-putar 2.8s linear infinite; }
+    .la-cincin .jejak { fill: none; stroke: rgba(215, 174, 32, .16); stroke-width: 4; }
+    .la-cincin .isi { fill: none; stroke: #D7AE20; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 339.3; stroke-dashoffset: 339.3;
+      transform: rotate(-90deg); transform-origin: 60px 60px; animation: la-isi 1.9s cubic-bezier(.65,0,.35,1) infinite; }
+    .la-inti { position: absolute; inset: 20px; border-radius: 50%; display: grid; place-items: center;
+      background: rgba(255,255,255,.035); box-shadow: inset 0 0 0 1px rgba(215,174,32,.18); }
+    .la-inti img { width: 58px; height: 58px; -o-object-fit: contain; object-fit: contain; animation: la-napas 1.9s ease-in-out infinite; }
+    .la-nama { color: #fff; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+    .la-status { position: relative; height: 18px; width: 220px; text-align: center; color: #A9BDAF; font-size: 13px; }
+    .la-status span { position: absolute; left: 0; right: 0; opacity: 0; animation: la-teks 4.2s infinite; }
+    .la-status span:nth-child(2) { animation-delay: 1.4s; }
+    .la-status span:nth-child(3) { animation-delay: 2.8s; }
+    @keyframes la-putar { to { transform: rotate(360deg); } }
+    @keyframes la-isi { 0% { stroke-dashoffset: 339.3; } 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -339.3; } }
+    @keyframes la-napas { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes la-teks { 0% { opacity: 0; transform: translateY(4px); } 6%, 30% { opacity: 1; transform: none; } 36%, 100% { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .la-cincin svg { animation-duration: 6s; }
+      .la-cincin .isi { animation: none; stroke-dashoffset: 220; }
+      .la-inti img { animation: none; }
+      .la-status span { animation: none; } .la-status span:first-child { opacity: 1; }
+    }
+  </style>
+  <script>
+    /* Terapkan nama & warna lembaga yang tersimpan (white-label) sebelum halaman tampil. */
+    (function () {
+      try {
+        var id = (window.APP_CONFIG && window.APP_CONFIG.APP_ID) || 'nj';
+        var pub = JSON.parse(localStorage.getItem(id + '_pub') || 'null');
+        if (pub && pub.tema) {
+          var r = document.documentElement.style, t = pub.tema;
+          Object.keys(t).forEach(function (k) { if (/^--c-|^--font|^--fs/.test(k)) r.setProperty(k, t[k]); });
+        }
+        window.__PUB__ = pub;
+      } catch (e) { }
+    })();
+  </script>
+  <script type="module" crossorigin src="./assets/index-DQLvE9qE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/react-bpmjPg9_.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-CNKvYr5Y.css">
+</head>
+<body>
+  <div id="layar-awal" class="layar-awal" role="status" aria-live="polite">
+    <div class="la-isi">
+      <div class="la-cincin" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle class="jejak" cx="60" cy="60" r="54" /><circle class="isi" cx="60" cy="60" r="54" /></svg>
+        <div class="la-inti"><img src="./aset/logo-emblem-256.webp" alt="" /></div>
+      </div>
+      <div class="la-nama" id="la-nama">TPA Nurul Jannah</div>
+      <div class="la-status"><span>Memuat aplikasi…</span><span>Menyiapkan data…</span><span>Hampir selesai…</span></div>
+    </div>
+  </div>
+  <script>
+    (function () { var p = window.__PUB__; if (p && p.nama) document.getElementById('la-nama').textContent = p.nama; })();
+  </script>
+  <div id="root"></div>
+  <noscript><div style="padding:24px;font-family:system-ui">Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</div></noscript>
+</body>
+</html>
