@@ -1,4 +1,4 @@
-import{v as j,r as w,j as s,M as g,I as o,T as m,b as d}from"./index-DQLvE9qE.js";const k=["santri.","wali.","dash.","ref.","kelas.","pengguna.","app.boot"],S=a=>a?"+"+String(a).replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/,"$1 $2-$3-$4"):"–";function $({akun:a,tutup:t}){var l;const{lembaga:e,boot:n}=j(),[r,c]=w.useState(!1);if(!a)return null;const p=location.origin+location.pathname,x=((l=n==null?void 0:n.pengaturan)==null?void 0:l.nama)||(e==null?void 0:e.nama)||"TPA",i=`Assalamu'alaikum ${a.nama}.
+import{s as j,r as w,j as s,M as g,I as o,T as m,b as d}from"./index-Ch9-OjaZ.js";const k=["santri.","wali.","dash.","ref.","kelas.","pengguna.","app.boot"],S=a=>a?"+"+String(a).replace(/^(\d{2})(\d{3})(\d{4})(\d+)$/,"$1 $2-$3-$4"):"–";function $({akun:a,tutup:t}){var l;const{lembaga:e,boot:n}=j(),[r,c]=w.useState(!1);if(!a)return null;const p=location.origin+location.pathname,x=((l=n==null?void 0:n.pengaturan)==null?void 0:l.nama)||(e==null?void 0:e.nama)||"TPA",i=`Assalamu'alaikum ${a.nama}.
 Akun Sistem Monitoring Santri ${x}:
 Alamat: ${p}
 Username: ${a.username}
